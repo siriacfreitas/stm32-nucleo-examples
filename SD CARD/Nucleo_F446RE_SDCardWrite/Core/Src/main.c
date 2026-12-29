@@ -22,6 +22,7 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <string.h>
 
 /* USER CODE END Includes */
 
@@ -103,13 +104,13 @@ int main(void)
 
   	f_open(&meuArquivo,"Arquivo.csv",FA_WRITE | FA_CREATE_ALWAYS);
   	char meusdados[] = "Escrevendo linha 1,teste 1\r\nEscrevendo linha 2,teste 2\0";
-  	f_write(&meuArquivo, meusdados, sizeof(meusdados), &testeByte);
+  	f_write(&meuArquivo, meusdados, strlen(meusdados), &testeByte);
   	f_close(&meuArquivo);
 
   	f_mkdir("PASTA");
   	f_open(&meuArquivo,"/PASTA/File.txt",FA_WRITE | FA_CREATE_ALWAYS);
   	char dadosfile[] = "Criando um arquivo dentro de uma pasta\0";
-  	f_write(&meuArquivo, dadosfile, sizeof(dadosfile), &testeByte);
+  	f_write(&meuArquivo, dadosfile, strlen(dadosfile), &testeByte);
   	f_close(&meuArquivo);
 
 
