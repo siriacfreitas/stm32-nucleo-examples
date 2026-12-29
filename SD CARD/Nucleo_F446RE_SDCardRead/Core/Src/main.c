@@ -109,7 +109,7 @@ int main(void)
 	  char caminho[] = "teste.txt"; //Arquivo Criado;
 
 	  f_open(&meuArquivo, caminho, FA_READ | FA_OPEN_ALWAYS);
-	  f_read(&meuArquivo,rxdados,30,&testeByte);
+	  f_read(&meuArquivo,rxdados,sizeof(rxdados)-1,&testeByte);
 	  f_close(&meuArquivo);
 
   } else {
