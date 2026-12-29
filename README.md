@@ -1,71 +1,31 @@
-# STM32_Egit
+# STM32 com a Nucleo-F446RE
 
-📘 **Códigos de teste e aprendizado utilizando o microcontrolador STM32 Nucleo-F446RE.**
-Este repositório contém exemplos progressivos para iniciantes e estudantes que desejam aprender programação embarcada com STM32 utilizando a biblioteca HAL e o ambiente STM32CubeIDE.
+Exemplos comentados de firmware para a placa **Nucleo-F446RE** (ARM Cortex-M4), em C com a biblioteca HAL e o STM32CubeIDE. Cada projeto tem um README com ligações e explicação do código.
 
----
+## Conteúdo
 
-## 🧠 Objetivo
+| Pasta | Projeto | Assunto |
+| --- | --- | --- |
+| [NUCLEO_F446RE_Projeto1](NUCLEO_F446RE_Projeto1) | Contador | Uso do depurador do STM32CubeIDE |
+| [GPIOS](GPIOS) | Blink | LED com `HAL_Delay()` |
+| | PushButton | Leitura de botão |
+| | PushButton_Debounce | Debounce com `HAL_GetTick()` |
+| | GPIOInterrupt | Interrupção externa (EXTI) |
+| [ADC](ADC) | ADCSimples | Leitura analógica e conversão para volts |
+| [UART](UART) | UART_Basico | Envio de dados para o computador |
+| | UART_Interrupt | Recepção por interrupção |
+| | STM32_Arduino | Ponte serial entre STM32 e Arduino, com FreeRTOS |
+| [I2C](I2C) | I2C_Mestre e I2C_Escravo | Comunicação entre STM32 e Arduino |
+| [SD CARD](SD%20CARD) | SDCardWrite e SDCardRead | Arquivos em cartão SD com FatFs e SPI |
 
-Este repositório foi criado com fins didáticos para:
+## Como usar
 
-* Explorar os recursos básicos do STM32 (GPIO, interrupções, delays, timers etc.);
-* Entender o uso da HAL (Hardware Abstraction Layer);
-* Servir como base para projetos maiores e aplicações reais.
+1. Instale o [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html).
+2. Clone o repositório e importe a pasta do projeto em *File > Import > Existing Projects into Workspace*.
+3. Conecte a placa pela USB, compile e grave. O ST-LINK já vem integrado.
 
----
+## Créditos e licença
 
-## 🛠️ Requisitos
+Projetos feitos com base no curso de Sistemas Embarcados com STM32 do Professor Gabriel Vigiano.
 
-* **Placa**: STM32 Nucleo-F446RE (ou compatível)
-* **IDE**: [STM32CubeIDE](https://www.st.com/en/development-tools/stm32cubeide.html)
-* **Programador**: ST-LINK (já integrado na placa)
-* **Cabos**: Micro USB para alimentação e programação
-
----
-
-## 📂 Organização dos Códigos
-
-Cada pasta ou arquivo representa um exemplo prático. Alguns exemplos presentes:
-
-| Exemplo                  | Descrição                                                             |
-| ------------------------ | --------------------------------------------------------------------- |
-| `01_blink_led`           | Piscar LED onboard com `HAL_Delay()`                                  |
-| `02_botao_led`           | Acender LED ao pressionar botão (leitura de entrada digital)          |
-| `03_toggle_com_debounce` | Alternar LED com botão usando `HAL_GetTick()` para debounce por tempo |
-| `04_interrupcao_exti`    | Usar interrupção por botão para alternar um segundo LED               |
-
----
-
-## ⚙️ Conceitos Abordados
-
-* Manipulação de GPIOs (entrada e saída)
-* Controle de tempo com `HAL_Delay()` e `HAL_GetTick()`
-* Interrupções externas com `EXTI`
-* Estrutura de um projeto gerado pelo STM32CubeIDE
-* Organização de código embarcado com boas práticas
-
----
-
-## 📌 Placa Utilizada
-
-
-* **Nucleo-F446RE**
-
-  * MCU: STM32F446RE (ARM Cortex-M4, 180 MHz)
-  * Interface ST-LINK/V2-1
-  * LED LD2 (PA5)
-  * Botão USER (PC13)
-
----
-
-## 📄 Licença
-
-Todos os exemplos seguem a licença padrão da STMicroelectronics (AS-IS). Utilize livremente para fins educacionais e não comerciais.
-
-
-Desenvolvido como parte de atividades práticas e estudos sobre sistemas embarcados com STM32.
-Estes projetos foram desenvolvidos com base no curso de Sistemas Embarcados com STM32 do Professor Gabriel Vigiano.
-
-
----
+O repositório usa a licença do arquivo [LICENSE](LICENSE). Os arquivos gerados pela STMicroelectronics, como a HAL e a CMSIS, mantêm os próprios avisos de licença.
