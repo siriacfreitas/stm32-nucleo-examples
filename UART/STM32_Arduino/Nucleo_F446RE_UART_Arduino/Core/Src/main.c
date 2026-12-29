@@ -343,7 +343,7 @@ void Task_ArduinoRx(void *argument)
 		     }
 
 		  // Transmite a mensagem recebida para a UART2
-		  HAL_UART_Transmit(&huart2, (uint8_t *)"Recebido do Arduino: ", 22, HAL_MAX_DELAY);
+		  HAL_UART_Transmit(&huart2, (uint8_t *)"Recebido do Arduino: ", 21, HAL_MAX_DELAY);
 		  HAL_UART_Transmit(&huart2, buffer_arduino,i,HAL_MAX_DELAY);
 		  HAL_UART_Transmit(&huart2, (uint8_t *)"\r\n",2, portMAX_DELAY);
 		  osDelay(1000);
